@@ -1,119 +1,99 @@
 # ClickTime V3.1
 
-Aplicação web de foco e contagem regressiva com autenticação por perfil, personalização visual e controles de sessão.
+> **Projeto de demonstração. Não use uma senha real.** O login é só ilustrativo: roda no navegador, sem servidor, e as senhas cadastradas ficam em texto puro no `localStorage`. Quem tem acesso ao navegador pode ver e alterar tudo, inclusive o próprio perfil.
 
-## Visão geral
+Contagem regressiva para sessões de foco, com perfis locais, histórico e personalização de cores.
 
-O ClickTime V3.1 foi projetado para uso simples no dia a dia (usuário final) e controle de recursos por perfil (admin, usuário e convidado).
+[![Acesse o projeto online](https://img.shields.io/badge/Acesse_o_projeto_online-000?style=for-the-badge&logo=netlify&logoColor=white)](https://clicktimev3.netlify.app/)
 
-Principais objetivos:
+| Login | Timer |
+|---|---|
+| ![Tela de login com o aviso de demonstração](docs/login.webp) | ![Timer em andamento com barra de progresso](docs/timer.webp) |
 
-- produtividade com timer visual;
-- experiência moderna (tema, fullscreen, animações e frases motivacionais);
-- segurança básica de sessão com regras por contexto de uso.
+## Perfis
 
-## Perfis e acesso
+| | Admin | Usuário | Convidado |
+|---|---|---|---|
+| Acesso | `admin` / `123456` | `usuario` / `123456` | Sem senha |
+| Duração do timer | Sem limite | Até 2 horas | Até 45 minutos |
+| Reduzir a sessão | Até 2 horas | Até 1 hora | Não |
+| Gerenciar usuários locais | Sim | Não | Não |
 
-Credenciais de demonstração:
+Também é possível criar usuários. Eles ficam só no navegador e são apagados após 24 horas.
 
-- Admin: admin@clicktime.com (ou admin) / 123456
-- Usuário: usuario@clicktime.com (ou usuario) / 123456
-- Convidado: acesso pelo botão Entrar como Convidado
+## Funcionalidades
 
-Cadastro de novos usuários (sem backend):
+- Timer por data e hora, com nome do evento, barra de progresso, som e notificação ao final.
+- Histórico dos últimos 20 focos de cada perfil.
+- Três paletas, cor personalizada, tema claro/escuro e tela cheia.
+- Uso completo pelo teclado, com foco visível, e respeito à preferência de movimento reduzido.
+- Nenhuma biblioteca externa. Sem internet, só as fontes do login mudam.
 
-- Tela dedicada de criação com os campos: Nome e sobrenome, Usuário, Senha e Perfil.
-- Cadastro persistido em localStorage por 24h (limpeza automática após expiração).
-- Login de usuários novos por Usuário + Senha.
+## Regras da sessão
 
-Diferenças de perfil:
+- Dura 2 horas a partir do login.
+- Não expira com o timer rodando.
+- Sem timer, há uma carência de 3 ou 4 minutos, que devolve as 2 horas completas. Depois dela, a sessão volta a contar.
+- Uma redução manual, feita em **Personalizar**, é mantida até renovar a sessão ou entrar de novo.
+- Um aviso aparece 2 minutos antes do fim.
+- O convidado vê uma contagem de 2 minutos no painel. Ela é apenas ilustrativa e não encerra o acesso.
 
-- Admin: acesso a ferramentas administrativas completas e gestão de usuários locais.
-- Usuário: timer principal com limite de 2h por sessão (ajuste de sessão limitado a no máximo 1h).
-- Convidado: timer principal com limite de 45 min por sessão e sessão de login com contagem curta (2 min).
+As regras ficam em `app/assets/Js/sessao.js`.
 
-## Funcionalidades principais
+## Como executar
 
-- Login com perfil e modo convidado.
-- Recuperação de acesso com captcha simples para usuários locais (últimas 24h).
-- Gestão de usuários no painel ADM (personalização):
-  - listar usuários criados nas últimas 24h;
-  - filtrar por perfil (Todos/Admin/Usuário);
-  - buscar por nome, usuário ou e-mail técnico;
-  - editar senha;
-  - excluir usuário (com aviso quando usuário alvo está logado).
-- Timer com:
-  - data e hora alvo;
-  - exibição correta de horas totais (inclusive acima de 24h);
-  - barra de progresso (% restante);
-  - nome do evento (opcional) para contexto;
-  - alerta sonoro ao fim.
-- Histórico de focos por usuário (com duração e data/hora).
-- Frases motivacionais dinâmicas.
-- Personalização:
-  - paletas premium;
-  - cor personalizada;
-  - alternância claro/escuro.
-- Sessão visível no painel de personalização:
-  - contagem regressiva de sessão;
-  - ajuste manual de duração (com controle de permissão por perfil);
-  - alertas sonoros de proximidade do encerramento.
-- Fullscreen para modo foco.
-- Notificação do navegador ao finalizar o timer (quando permitido).
-
-## Lógica de sessão (atual)
-
-- Quando o timer está ativo:
-  - não é exibido aviso de “manter sessão”;
-  - a expiração automática é adiada para não interromper a contagem.
-- Quando não há timer ativo:
-  - há carência configurável de 3 ou 4 minutos;
-  - após essa carência, a sessão volta a contar normalmente.
-- A carência é configurável no painel de personalização.
-- Admin pode reduzir manualmente a sessão ativa no painel de personalização.
-
-## Estrutura do projeto
-
-```text
-ClickTimeV3/
-├─ index.html                 # entrada (redireciona)
-└─ app/
-   ├─ html/
-   │  ├─ login.html
-   │  ├─ START.html
-   │  ├─ VISUALIZADOR_ADMIN.html
-   │  └─ ...
-   ├─ sistema/
-   │  ├─ sistema.html
-   │  ├─ script.js
-   │  └─ css/style.css
-   ├─ assets/
-   │  ├─ Js/
-   │  │  ├─ auth-system.js
-   │  │  └─ application-ui.js
-   │  └─ css/
-   └─ docs/
+```bash
+git clone https://github.com/PatrickCaramico/ClickTime_V3.git
+cd ClickTime_V3
+python -m http.server 8000
 ```
 
-## Execução local
+Abra `http://localhost:8000`. Qualquer servidor estático funciona, como o Live Server do VS Code.
 
-Opção recomendada (VS Code + Live Server):
+## Testes
 
-1. Abrir a pasta do projeto no VS Code.
-2. Iniciar o Live Server pela raiz do workspace.
-3. Acessar a aplicação por index.html.
+Com Node 20 ou mais novo:
 
-Também funciona por servidor estático simples (ex.: Python ou Node) desde que o projeto seja servido por HTTP.
+```bash
+node --test
+```
 
-## Observações para entrega
+Roteiro manual (menos de 5 minutos), antes de publicar:
 
-- Projeto front-end (HTML/CSS/JS), sem backend.
-- Dados de sessão/histórico/tema persistem no localStorage/sessionStorage.
-- Usuários criados são locais e temporários (24h), conforme escopo MVP de entrega.
-- Recomendado testar em Chrome/Edge atualizados.
+1. Abra `app/sistema/sistema.html` sem entrar: a página volta para o login.
+2. Entre como `usuario` e tente um timer de 3 horas: aparece o limite de 2 horas.
+3. Inicie um timer de 1 minuto: ao final, há aviso, som e um item no histórico.
+4. Em **Personalizar**, reduza a sessão para 5 minutos: a contagem muda na hora.
+5. Escolha uma cor e recarregue: a cor continua e o perfil aparece normalmente.
+6. Entre como convidado e tente um timer de 1 hora: aparece o limite de 45 minutos.
+7. Crie um usuário e entre com ele. Depois entre como `admin`, troque a senha dele e exclua-o.
+8. Só com o teclado, abra e feche **Personalizar** com `Esc`: o foco volta ao botão.
 
-## Próximos incrementos sugeridos
+## Estrutura
 
-- exportar histórico em CSV;
-- presets de duração rápida (Pomodoro 25/5, 50/10);
-- backend opcional para histórico compartilhado por equipe.
+```text
+ClickTime_V3/
+├── index.html                  # abre o login
+├── app/
+│   ├── assets/
+│   │   ├── css/                # acesso.css (login) e base.css (comum)
+│   │   ├── images/
+│   │   └── Js/
+│   │       ├── auth-system.js  # login e cadastros locais
+│   │       ├── dialogo.js      # avisos e confirmações
+│   │       ├── sessao.js       # regras de sessão e limites
+│   │       └── tema.js         # cores
+│   ├── html/                   # login, cadastro e "como funciona"
+│   └── sistema/                # timer e painel de personalização
+├── docs/                       # capturas de tela
+└── tests/
+    └── sessao.test.js
+```
+
+## Status
+
+Concluído, em manutenção.
+
+## Autor
+
+**Patrick Souza**: [GitHub](https://github.com/PatrickCaramico) · [LinkedIn](https://www.linkedin.com/in/patrickcaramico/)

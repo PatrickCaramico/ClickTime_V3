@@ -1,0 +1,411 @@
+:root {
+  --bg: #eef3f9;
+  --panel-soft: #dbe7f5;
+  --text: #17253a;
+  --muted: #5f7188;
+  --line: #cad5e3;
+  --radius: 14px;
+  --shadow: 0 20px 45px rgba(18, 35, 65, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Outfit", sans-serif;
+  background: radial-gradient(
+    circle at 12% 12%,
+    #f8fbff 0%,
+    var(--bg) 45%,
+    #e7eef9 100%
+  );
+  color: var(--text);
+}
+
+.page-shell {
+  min-height: 100dvh;
+  padding: 20px 18px 12px;
+}
+
+/* ── Layout do cartão de autenticação ── */
+.auth-wrap {
+  width: min(1050px, 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-radius: 20px;
+  overflow: hidden;
+  background: linear-gradient(
+    140deg,
+    var(--app-primary, #2e8ae6) 0%,
+    var(--app-primary, #2e8ae6) 60%,
+    #276db3 100%
+  );
+  box-shadow: var(--shadow);
+  transition: background 0.3s ease;
+}
+
+/* Lado esquerdo – visual/hero */
+.auth-left {
+  padding: 48px 36px;
+  background: linear-gradient(
+    180deg,
+    rgba(7, 15, 57, 0.95) 0%,
+    rgba(7, 15, 57, 0.85) 100%
+  );
+  color: #edf5ff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.auth-visual-side {
+  align-items: flex-start;
+}
+
+.auth-left h1 {
+  margin: 0;
+  font-family: "Sora", sans-serif;
+  font-size: clamp(1.6rem, 1.8vw, 2.1rem);
+  line-height: 1.3;
+}
+
+.auth-left p {
+  margin: 14px 0 0;
+  color: #d7e4f5;
+  max-width: 44ch;
+}
+
+.auth-hero {
+  margin-top: 22px;
+  width: min(460px, 100%);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 10px;
+}
+
+/* Lado direito – formulário */
+.auth-right {
+  padding: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-login-side {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.login-card {
+  width: min(420px, 100%);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: var(--radius);
+  padding: 26px;
+  animation: slideIn 0.4s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Chip de marca */
+.brand-chip {
+  width: fit-content;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.brand-chip-login {
+  display: inline-flex;
+  margin-top: 0;
+  margin-bottom: 28px;
+  color: #1a4873;
+  background: #c9e7ff;
+}
+
+.login-card h2 {
+  margin: 0 0 8px;
+  font-family: "Sora", sans-serif;
+}
+
+.subtle {
+  margin: 0 0 20px;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+/* Campos do formulário */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+label {
+  font-size: 0.9rem;
+  color: #26384f;
+  font-weight: 500;
+}
+
+input,
+select,
+button {
+  font: inherit;
+}
+
+input,
+select {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 11px 12px;
+  background: #fff;
+  color: var(--text);
+  transition:
+    border-color 0.2s,
+    outline 0.2s;
+}
+
+/* Botões */
+.btn {
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  color: #fff;
+  background: linear-gradient(
+    90deg,
+    var(--app-primary, #2e8ae6) 0%,
+    var(--app-primary, #2e8ae6) 100%
+  );
+  width: 100%;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(46, 138, 230, 0.3);
+}
+
+.btn-secondary {
+  background: var(--panel-soft);
+  color: #17365f;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.btn-secondary:hover {
+  background: #c8dff0;
+}
+
+.btn-outline {
+  background: #fff;
+  color: #1a4f84;
+  border: 1px solid #a9c4e4;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.btn-outline:hover {
+  background: #eef5fd;
+  border-color: #89b3dd;
+}
+
+.btn-link {
+  border: 0;
+  background: none;
+  color: #1a5fa8;
+  text-decoration: underline;
+  padding: 0;
+  cursor: pointer;
+}
+
+.btn-link:hover {
+  opacity: 0.8;
+}
+
+/* Alertas */
+.alert {
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  font-size: 0.95rem;
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.alert-error {
+  background: #ffe5e9;
+  color: #90283b;
+  border: 1px solid #ffb3bf;
+}
+
+.alert-success {
+  background: #e8f5e9;
+  color: #2e7d32;
+  border: 1px solid #c8e6c9;
+}
+
+/* Caixa de credenciais de demonstração */
+.demo-box {
+  margin-top: 14px;
+  background: #f3f8ff;
+  border: 1px dashed #9ebce0;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 0.88rem;
+  color: #32537d;
+}
+
+.demo-box strong {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.credentials-item {
+  margin: 6px 0;
+  padding: 4px 0;
+}
+
+/* Links e extras */
+.links-extra {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.links-extra a,
+.links-extra button {
+  color: #1a5fa8;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.links-extra a:hover,
+.links-extra button:hover {
+  opacity: 0.8;
+  text-decoration: underline;
+}
+
+.divider {
+  text-align: center;
+  margin: 12px 0;
+  color: #5f6b7a;
+  font-size: 0.85rem;
+}
+
+/* Recuperação de acesso */
+.modal-content {
+  width: min(92vw, 420px);
+  border: 0;
+  border-radius: 15px;
+  padding: 26px;
+  color: var(--text);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.modal-content::backdrop {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.modal-content h2 {
+  margin: 0 0 10px;
+  font-size: 1.4rem;
+}
+
+.captcha-container {
+  background: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 15px;
+  margin: 15px 0;
+  text-align: center;
+}
+
+.captcha-challenge {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.captcha-container input {
+  width: 100%;
+  text-align: center;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.modal-buttons .btn {
+  flex: 1;
+  margin: 0;
+}
+
+/* Rodapé */
+.login-footer {
+  width: min(1050px, 100%);
+  margin: 8px auto 0;
+  text-align: center;
+  color: #37557a;
+  font-size: 0.86rem;
+}
+
+/* ── Responsivo ── */
+@media (max-width: 680px) {
+  .auth-wrap {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-left {
+    display: none;
+  }
+}
+
+/* Loading state */
+.loading {
+  opacity: 0.6;
+  pointer-events: none;
+}

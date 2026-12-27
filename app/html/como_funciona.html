@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ClickTime V3.1 - Como funciona</title>
+    <link rel="icon" href="../assets/images/ClickTimeV3.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../assets/css/acesso.css" />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <style>
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 28px 18px;
+        line-height: 1.6;
+      }
+      .tabela {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+      }
+      th,
+      td {
+        padding: 10px;
+        border: 1px solid var(--line);
+        text-align: left;
+      }
+      a {
+        color: #1a5fa8;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p><a href="./login.html">← Voltar para o login</a></p>
+      <h1>Como funciona o ClickTime V3.1</h1>
+      <p class="aviso-demo">
+        <strong>Demonstração:</strong> não use uma senha real. O login roda só
+        neste navegador, sem servidor. Quem tem acesso ao navegador consegue ver
+        e alterar tudo, inclusive o próprio perfil.
+      </p>
+
+      <h2>Perfis</h2>
+      <div class="tabela" tabindex="0" role="region" aria-label="Comparação dos perfis">
+        <table>
+          <thead>
+            <tr><th scope="col">Recurso</th><th scope="col">Admin</th><th scope="col">Usuário</th><th scope="col">Convidado</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Entrada</th><td>admin / 123456</td><td>usuario / 123456</td><td>Sem senha</td></tr>
+            <tr><th scope="row">Duração do timer</th><td>Sem limite</td><td>Até 2 horas</td><td>Até 45 minutos</td></tr>
+            <tr><th scope="row">Cores, tela cheia e histórico</th><td>Sim</td><td>Sim</td><td>Sim</td></tr>
+            <tr><th scope="row">Reduzir a sessão</th><td>Até 2 horas</td><td>Até 1 hora</td><td>Não</td></tr>
+            <tr><th scope="row">Gerenciar usuários locais</th><td>Sim</td><td>Não</td><td>Não</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Timer</h2>
+      <p>
+        Escolha a data e a hora do fim e clique em <strong>Iniciar</strong>. Ao
+        terminar, o foco entra no histórico do perfil. Recarregar a página
+        interrompe a contagem.
+      </p>
+
+      <h2>Sessão</h2>
+      <p>
+        A sessão dura 2 horas e não expira enquanto o timer está rodando. Sem
+        timer, ela só começa a contar depois de 3 ou 4 minutos, conforme a sua
+        escolha em <strong>Personalizar</strong>.
+      </p>
+
+      <h2>Usuários criados</h2>
+      <p>
+        Ficam só neste navegador e são apagados após 24 horas. Nesse período, dá
+        para definir outra senha em <strong>Esqueci minha senha</strong>.
+      </p>
+    </main>
+  </body>
+</html>
